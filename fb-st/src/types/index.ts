@@ -1,0 +1,53 @@
+export interface League {
+  id: number;
+  name: string;
+  area: {
+    name: string;
+    code: string;
+  };
+  code: string;
+  type: string;
+}
+
+export interface Team {
+  id: number;
+  name: string;
+  shortName: string;
+  tla: string;
+  crest: string;
+  area: {
+    name: string;
+    code: string;
+  };
+}
+
+export interface Match {
+  id: number;
+  utcDate: string;
+  status: string;
+  homeTeam: Team;
+  awayTeam: Team;
+  score: {
+    fullTime: {
+      home: number | null;
+      away: number | null;
+    };
+  };
+}
+
+export interface ApiResponse<T> {
+  count: number;
+  filters: Record<string, unknown>;
+  competition?: League;
+  matches?: Match[];
+  teams?: Team[];
+  competitions?: League[];
+}
+
+interface ImportMetaEnv {
+  readonly API_KEY: string
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
+}
