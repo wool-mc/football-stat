@@ -2,8 +2,12 @@ import axios from 'axios';
 import type { AxiosResponse } from 'axios';
 import type { ApiResponse, League, Team, Match } from '../types/index.ts';
 
-const API_KEY = import.meta.env.API_KEY;
-const BASE_URL = 'http://api.football-data.org/v4';
+if (!import.meta.env.VITE_API_KEY) {
+  throw new Error('API key not found in environment variables');
+}
+
+const API_KEY = import.meta.env.VITE_API_KEY;
+const BASE_URL = '/api';
 
 const api = axios.create({
   baseURL: BASE_URL,

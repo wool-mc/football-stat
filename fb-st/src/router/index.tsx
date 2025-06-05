@@ -2,8 +2,8 @@ import { createBrowserRouter } from 'react-router-dom';
 import Layout from '../components/Layout';
 import LeaguesList from '../pages/LeaguesList';
 import TeamsList from '../pages/TeamsList';
-import LeagueCalendar from '../pages/LeagueCalendar';
-import TeamCalendar from '../pages/TeamCalendar';
+// import LeagueCalendar from '../pages/LeagueCalendar';
+// import TeamCalendar from '../pages/TeamCalendar';
 
 const router = createBrowserRouter([
   {
@@ -18,14 +18,14 @@ const router = createBrowserRouter([
         path: '/teams',
         element: <TeamsList />
       },
-      {
-        path: '/league/:id/matches',
-        element: <LeagueCalendar />
-      },
-      {
-        path: '/team/:id/matches',
-        element: <TeamCalendar />
-      }
+      // {
+      //   path: '/league/:id/matches',
+      //   element: <LeagueCalendar />
+      // },
+      // {
+      //   path: '/team/:id/matches',
+      //   element: <TeamCalendar />
+      // }
     ]
   }
 ]);
