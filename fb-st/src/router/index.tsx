@@ -12,7 +12,13 @@ const router = createBrowserRouter([
     children: [
       {
         path: '/',
-        element: <LeaguesList />
+        element: <LeaguesList />,
+        children: [
+          {
+          path: '/',
+          element: <LeaguesList />
+      }
+        ]
       },
       {
         path: '/teams',

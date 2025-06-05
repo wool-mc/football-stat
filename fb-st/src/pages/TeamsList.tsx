@@ -31,6 +31,9 @@ const TeamsList: FC = () => {
   const handleSearch = (value:string) => {
     setSearchParams({search: value});
   };
+  const filtredTeams = teams.filter(team => 
+                team.name.toLowerCase().includes(search.toLowerCase()));
+
 
   if (loading) return <div>Загрузка...</div>;
   if (error) return <div>Error:{error}</div>;
@@ -43,18 +46,15 @@ const TeamsList: FC = () => {
         onChange={(e) => handleSearch(e.target.value)}
         placeholder="Найти команду"
         />
-        <div>
-            {teams
-              .filter(team => 
-                team.name.toLowerCase().includes(search.toLowerCase())
-                )
+          <ul>
+            {filtredTeams
                 .map(team => (
-                    <div key={team.id}>
+                    <li key={team.id}>
                         {team.name}
-                    </div>
+                    </li>
                     ))
                 }
-        </div>
+          </ul>
     </div>
   )
 };
