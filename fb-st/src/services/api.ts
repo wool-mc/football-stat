@@ -1,6 +1,6 @@
 import axios from 'axios';
 import type { AxiosResponse } from 'axios';
-import type { ApiResponse, League, Team, Match } from '../types/index.ts';
+import type { ApiResponse, League, Team, Match, FilterParams } from '../types/index.ts';
 
 if (!import.meta.env.VITE_API_KEY) {
   throw new Error('API key not found in environment variables');
@@ -19,11 +19,15 @@ const api = axios.create({
 export const getLeagues = (): Promise<AxiosResponse<ApiResponse<League[]>>> => 
   api.get('/competitions');
 
-export const getTeams = (): Promise<AxiosResponse<ApiResponse<Team[]>>> => 
-  api.get('/teams');
+export const getTeams = (params?: FilterParams): Promise<AxiosResponse<ApiResponse<Team[]>>> => 
+  api.get('/teams', {
+    params:{
+      limit: params?.limit||500,
+    }
+  });
 
 export const getLeagueMatches = (
-  leagueId: number,
+  leagueId: string,
   dateFrom?: string,
   dateTo?: string
 ): Promise<AxiosResponse<ApiResponse<Match[]>>> => 
@@ -32,10 +36,10 @@ export const getLeagueMatches = (
   });
 
 export const getTeamMatches = (
-  teamId: number,
+  teamId: string,
   dateFrom?: string,
   dateTo?: string
 ): Promise<AxiosResponse<ApiResponse<Match[]>>> => 
-  api.get(`/teams/${teamId}/matches`, {
+  api.get(`/teams/${teamId}/matches/`, {
     params: { dateFrom, dateTo }
   });

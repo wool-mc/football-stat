@@ -44,6 +44,14 @@ export interface ApiResponse<T> {
   competitions?: League[];
 }
 
+export interface FilterParams {
+  limit?: number;
+  offset?: number;
+  search?: string;
+  areas?: number[];
+  plan?: 'TIER_ONE' | 'TIER_TWO' | 'TIER_THREE' | 'TIER_FOUR';
+}
+
 interface ImportMetaEnv {
   readonly API_KEY: string
 }

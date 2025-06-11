@@ -1,10 +1,11 @@
 import type { FC } from 'react';
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { getLeagues } from '../services/api';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { getLeagueMatches, getLeagues } from '../services/api';
 import type { League } from '../types';
 
 const LeaguesList: FC = () => {
+  const navigate = useNavigate();
   const [leagues, setLeagues] = useState<League[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -32,8 +33,14 @@ const LeaguesList: FC = () => {
     setSearchParams({ search: value });
   };
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>;
+  const handleLeagueClick = (leagueId: number) => {
+    navigate(`/league/${leagueId}`);
+  };
+
+  const filtredLeagues = leagues.filter(league =>
+            league.name.toLowerCase().includes(search.toLowerCase()));
+  if (loading) return <div>Загрузка...</div>;
+  if (error) return <div>Ошибка: {error}</div>;
 
   return (
     <div>
@@ -43,18 +50,15 @@ const LeaguesList: FC = () => {
         onChange={(e) => handleSearch(e.target.value)}
         placeholder="Поиск лиги"
       />
-      <div>
-        {leagues
-          .filter(league =>
-            league.name.toLowerCase().includes(search.toLowerCase())
-          )
+      <ul>
+        {filtredLeagues
           .map(league => (
-            <div key={league.id}>
+            <li key={league.id} onClick={() => handleLeagueClick(league.id)}>
               {league.name}
-            </div>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </div>
   );
 };

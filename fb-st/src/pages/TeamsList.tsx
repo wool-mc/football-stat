@@ -1,10 +1,11 @@
 import type { Team } from "../types";
 import { getTeams } from "../services/api";
 import { useEffect, useState, type FC } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 
 
 const TeamsList: FC = () => {
+  const navigate = useNavigate();
   const [teams, setTeams] = useState<Team[]>([]);
   const [error, setError] = useState< string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -31,12 +32,16 @@ const TeamsList: FC = () => {
   const handleSearch = (value:string) => {
     setSearchParams({search: value});
   };
+
+    const handleTeamClick = (teamId: number) => {
+    navigate(`/teams/${teamId}/matches/`);
+  };
   const filtredTeams = teams.filter(team => 
                 team.name.toLowerCase().includes(search.toLowerCase()));
 
 
   if (loading) return <div>Загрузка...</div>;
-  if (error) return <div>Error:{error}</div>;
+  if (error) return <div>Ошибка:{error}</div>;
 
   return (
     <div>
@@ -49,8 +54,8 @@ const TeamsList: FC = () => {
           <ul>
             {filtredTeams
                 .map(team => (
-                    <li key={team.id}>
-                        {team.name}
+                    <li key={team.id} onClick={() => handleTeamClick(team.id)}>
+                      {team.name}
                     </li>
                     ))
                 }
