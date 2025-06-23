@@ -60,8 +60,3 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
-
-export interface PaginationState {
-    currentPage: number;
-    itemsPerPage: number;
-}

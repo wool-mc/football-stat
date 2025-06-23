@@ -10,11 +10,9 @@ const TeamsList: FC = () => {
   const [error, setError] = useState< string | null>(null);
   const [loading, setLoading] = useState(true);
   const [searchParams, setSearchParams] = useSearchParams();
-  const [pagination, setPagination] = useState<PaginationState>({
-    currentPage: 1,
-    itemsPerPage: 15
-  });
+  const [pagination, setPagination] = useState<number>(0);
 
+  const itemsPerPage = 15;
   const search = searchParams.get('search')|| '';
 
   useEffect(()=>{
@@ -22,8 +20,8 @@ const TeamsList: FC = () => {
         try {
             setLoading(true);
             const response = await getTeams({
-              limit: pagination.itemsPerPage,
-              offset: (pagination.currentPage - 1) * pagination.itemsPerPage
+              limit: itemsPerPage,
+              offset: (pagination - 1) * itemsPerPage
             });
             setTeams(response.data.teams || []);
         } catch (err) {
@@ -37,10 +35,7 @@ const TeamsList: FC = () => {
   }, [pagination]);
 
   const handlePageChange = (page:number) => {
-    setPagination(prev => ({
-      ...prev,
-      currentPage: page
-    }));
+    setPagination( page );
   }
 
   const handleSearch = (value:string) => {
@@ -66,9 +61,9 @@ const TeamsList: FC = () => {
         placeholder="Найти команду"
         />
         <div>
-          <button onClick={() => handlePageChange(pagination.currentPage-1)}>{"<"}</button>
-          <input type="number" id="inputPage" onInput={() => handlePageChange(document.getElementById('inputPage').value)} placeholder={`${pagination.currentPage}`} />
-          <button onClick={() => handlePageChange(pagination.currentPage+1)}>{">"}</button>
+          <button onClick={() => handlePageChange(pagination-1)}>{"<"}</button>
+          <input type="number" id="inputPage" onChange={(e) => handlePageChange(+e.target.value)} placeholder={`${pagination + 1}`} />
+          <button onClick={() => handlePageChange(pagination+1)}>{">"}</button>
         </div>
           <ul className="team-list">
             {filtredTeams
