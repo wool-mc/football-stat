@@ -1,54 +1,16 @@
 import type { FC } from 'react';
-import { useState, useEffect } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
 import { getTeamMatches } from '../services/api';
-import type { Match } from '../types';
+import MatchList from '../components/MatchList';
+import useMatches from '../hooks/useMatches';
 
 const TeamCalendar: FC = () => {
-  const [match, setMatches] = useState<Match[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const { id } = useParams<{ id: string}>();
-
-   useEffect(() => {
-    const fetchMatches = async () => {
-      try {
-        setLoading(true);
-        const response = await getTeamMatches(id,'','');
-        setMatches(response.data.matches || []);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Произошла ошибка');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchMatches();
-  }, []);
+  const {matches, loading, error} = useMatches(getTeamMatches);
 
   if (loading) return <div>Загрузка...</div>;
   if (error) return <div>Ошибка: {error}</div>;
 
   return (
-    <ul>
-      {match
-        .map(match => (
-          <li>
-             <div className="match-date">
-                  {new Date(match.utcDate).toLocaleDateString()}
-                </div>
-                <div className="match-teams">
-                  {match.homeTeam.name} vs {match.awayTeam.name}
-                </div>
-                <div className="match-score">
-                  {match.score.fullTime.home} - {match.score.fullTime.away}
-              </div>
-          </li>
-        ))
-      }
-    </ul>
+   <MatchList matches={matches} />
   );
   
 }

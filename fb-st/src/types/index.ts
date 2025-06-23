@@ -1,6 +1,7 @@
 export interface League {
   id: number;
   name: string;
+  emblem:string;
   area: {
     name: string;
     code: string;
@@ -58,4 +59,9 @@ interface ImportMetaEnv {
 
 interface ImportMeta {
   readonly env: ImportMetaEnv
+}
+
+export interface PaginationState {
+    currentPage: number;
+    itemsPerPage: number;
 }

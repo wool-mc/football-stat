@@ -1,0 +1,4 @@
+.match-info {
+  display: flex;
+  flex-direction: row;
+};

@@ -22,12 +22,13 @@ export const getLeagues = (): Promise<AxiosResponse<ApiResponse<League[]>>> =>
 export const getTeams = (params?: FilterParams): Promise<AxiosResponse<ApiResponse<Team[]>>> => 
   api.get('/teams', {
     params:{
-      limit: params?.limit||500,
+      limit: params?.limit||10,
+      offset: params?.offset||10
     }
   });
 
 export const getLeagueMatches = (
-  leagueId: string,
+  leagueId: string | undefined,
   dateFrom?: string,
   dateTo?: string
 ): Promise<AxiosResponse<ApiResponse<Match[]>>> => 
@@ -36,7 +37,7 @@ export const getLeagueMatches = (
   });
 
 export const getTeamMatches = (
-  teamId: string,
+  teamId: string | undefined,
   dateFrom?: string,
   dateTo?: string
 ): Promise<AxiosResponse<ApiResponse<Match[]>>> => 

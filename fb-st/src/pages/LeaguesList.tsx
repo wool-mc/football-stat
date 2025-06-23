@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { getLeagueMatches, getLeagues } from '../services/api';
+import { getLeagues } from '../services/api';
 import type { League } from '../types';
 
 const LeaguesList: FC = () => {
@@ -50,11 +50,11 @@ const LeaguesList: FC = () => {
         onChange={(e) => handleSearch(e.target.value)}
         placeholder="Поиск лиги"
       />
-      <ul>
+      <ul className='league-list'>
         {filtredLeagues
           .map(league => (
-            <li key={league.id} onClick={() => handleLeagueClick(league.id)}>
-              {league.name}
+            <li className='league' key={league.id} onClick={() => handleLeagueClick(league.id)}>
+              <img className="logo" src={league.emblem}></img> {league.name}
             </li>
           ))
         }

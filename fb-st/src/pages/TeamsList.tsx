@@ -1,4 +1,4 @@
-import type { Team } from "../types";
+import type { PaginationState, Team } from "../types";
 import { getTeams } from "../services/api";
 import { useEffect, useState, type FC } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
@@ -10,6 +10,10 @@ const TeamsList: FC = () => {
   const [error, setError] = useState< string | null>(null);
   const [loading, setLoading] = useState(true);
   const [searchParams, setSearchParams] = useSearchParams();
+  const [pagination, setPagination] = useState<PaginationState>({
+    currentPage: 1,
+    itemsPerPage: 15
+  });
 
   const search = searchParams.get('search')|| '';
 
@@ -17,7 +21,10 @@ const TeamsList: FC = () => {
     const fetchTeams = async () =>{
         try {
             setLoading(true);
-            const response = await getTeams();
+            const response = await getTeams({
+              limit: pagination.itemsPerPage,
+              offset: (pagination.currentPage - 1) * pagination.itemsPerPage
+            });
             setTeams(response.data.teams || []);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Произошла ошибка');
@@ -27,7 +34,14 @@ const TeamsList: FC = () => {
     };
 
     fetchTeams();
-  }, []);
+  }, [pagination]);
+
+  const handlePageChange = (page:number) => {
+    setPagination(prev => ({
+      ...prev,
+      currentPage: page
+    }));
+  }
 
   const handleSearch = (value:string) => {
     setSearchParams({search: value});
@@ -51,11 +65,16 @@ const TeamsList: FC = () => {
         onChange={(e) => handleSearch(e.target.value)}
         placeholder="Найти команду"
         />
-          <ul>
+        <div>
+          <button onClick={() => handlePageChange(pagination.currentPage-1)}>{"<"}</button>
+          <input type="number" id="inputPage" onInput={() => handlePageChange(document.getElementById('inputPage').value)} placeholder={`${pagination.currentPage}`} />
+          <button onClick={() => handlePageChange(pagination.currentPage+1)}>{">"}</button>
+        </div>
+          <ul className="team-list">
             {filtredTeams
                 .map(team => (
-                    <li key={team.id} onClick={() => handleTeamClick(team.id)}>
-                      {team.name}
+                    <li className="team" key={team.id} onClick={() => handleTeamClick(team.id)}>
+                      <img className="logo" src={team.crest}></img> {team.name}
                     </li>
                     ))
                 }
