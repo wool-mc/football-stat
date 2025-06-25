@@ -38,7 +38,9 @@ const LeaguesList: FC = () => {
   };
 
   const filtredLeagues = leagues.filter(league =>
-            league.name.toLowerCase().includes(search.toLowerCase()));
+            league.name.toLowerCase().includes(search.toLowerCase())        
+  );
+            
   if (loading) return <div>Загрузка...</div>;
   if (error) return <div>Ошибка: {error}</div>;
 

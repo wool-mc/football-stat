@@ -7,14 +7,16 @@ const useMatches = (getMatchesFunc: (id: string | undefined, dateFrom?: string, 
   const [matches, setMatches] = useState<Match[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [dates, setDates] = useState<{dateFrom?:string; dateTo?:string}>({});
 
   const { id } = useParams<{ id: string}>();
 
-   useEffect(() => {
+
+  useEffect(() => {
     const fetchMatches = async () => {
       try {
         setLoading(true);
-        const response = await getMatchesFunc(id, '', '');
+        const response = await getMatchesFunc(id, dates.dateFrom, dates.dateTo);
         setMatches(response.data.matches || []);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Произошла ошибка');
@@ -24,13 +26,18 @@ const useMatches = (getMatchesFunc: (id: string | undefined, dateFrom?: string, 
     };
 
     fetchMatches();
-    }, []);
+    }, [id, dates.dateFrom, dates.dateTo, getMatchesFunc]);
+
+    const handleDateChange = (dateFrom: string, dateTo: string) => {
+    setDates({ dateFrom, dateTo });
+    };
 
     return {
         matches,
         loading,
-        error
-    }
-}
+        error,
+        onDateChange: handleDateChange
+    };
+};
 
 export default useMatches;

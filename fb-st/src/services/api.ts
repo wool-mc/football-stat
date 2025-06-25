@@ -31,16 +31,16 @@ export const getLeagueMatches = (
   leagueId: string | undefined,
   dateFrom?: string,
   dateTo?: string
-): Promise<AxiosResponse<ApiResponse<Match[]>>> => 
-  api.get(`/competitions/${leagueId}/matches`, {
-    params: { dateFrom, dateTo }
-  });
+  ): Promise<AxiosResponse<ApiResponse<Match[]>>> => 
+    api.get(`/competitions/${leagueId}/matches`, {
+        params: { dateFrom, dateTo }
+});
 
 export const getTeamMatches = (
   teamId: string | undefined,
   dateFrom?: string,
   dateTo?: string
-): Promise<AxiosResponse<ApiResponse<Match[]>>> => 
+  ): Promise<AxiosResponse<ApiResponse<Match[]>>> => 
   api.get(`/teams/${teamId}/matches/`, {
     params: { dateFrom, dateTo }
-  });
+});

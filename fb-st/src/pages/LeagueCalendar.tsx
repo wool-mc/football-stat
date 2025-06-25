@@ -4,14 +4,14 @@ import MatchList from '../components/MatchList';
 import useMatches from '../hooks/useMatches';
 
 const LeagueCalendar: FC = () => {
-  const {matches, loading, error} = useMatches(getLeagueMatches);
+  const {matches, loading, error, onDateChange} = useMatches(getLeagueMatches);
 
   if (loading) return <div>Загрузка...</div>;
   if (error) return <div>Ошибка: {error}</div>;
 
   return (
-   <MatchList matches={matches} />
-  );
+    <MatchList matches={matches} onDateChange={onDateChange}/>
+  )
   
 }
 

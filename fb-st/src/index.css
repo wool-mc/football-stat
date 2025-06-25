@@ -59,7 +59,7 @@ li {
 .match-info {
   display: flex;
   flex-direction: row;
-  margin-bottom: 50px;
+  margin-bottom: 30px;
   border: 2px solid whitesmoke;
   justify-content: space-around;
   background-color: rgb(83, 115, 255);
@@ -90,10 +90,13 @@ li {
 
 .nav-links {
   color: white;
-  border: 2px solid black;
   height: 100%;
   width: 100%;
   text-align: center;
+}
+
+.nav-links:hover {
+  color: black;
 }
 
 .main {
@@ -140,4 +143,11 @@ li {
   width: 100%;
   text-align: center;
   background-color: rgb(83, 115, 255);
+}
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
 }

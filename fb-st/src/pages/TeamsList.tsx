@@ -1,4 +1,4 @@
-import type { PaginationState, Team } from "../types";
+import type { Team } from "../types";
 import { getTeams } from "../services/api";
 import { useEffect, useState, type FC } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
@@ -42,11 +42,13 @@ const TeamsList: FC = () => {
     setSearchParams({search: value});
   };
 
-    const handleTeamClick = (teamId: number) => {
+  const handleTeamClick = (teamId: number) => {
     navigate(`/teams/${teamId}/matches/`);
   };
+  
   const filtredTeams = teams.filter(team => 
-                team.name.toLowerCase().includes(search.toLowerCase()));
+                team.name.toLowerCase().includes(search.toLowerCase())
+  );
 
 
   if (loading) return <div>Загрузка...</div>;
