@@ -34,7 +34,7 @@ const LeaguesList: FC = () => {
   };
 
   const handleLeagueClick = (leagueId: number) => {
-    navigate(`/league/${leagueId}`);
+    navigate(`/competitions/${leagueId}/matches`);
   };
 
   const filtredLeagues = leagues.filter(league =>

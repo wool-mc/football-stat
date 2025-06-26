@@ -12,7 +12,6 @@ const Calendar = ({ onDateChange }: CalendarProps) => {
     const handleDateFrom = (date:string) => {
         setDateFrom(date);
     }
-
     const handleDateTo = (date:string) => {
         setDateTo(date);
     }
@@ -25,7 +24,7 @@ const Calendar = ({ onDateChange }: CalendarProps) => {
     return (
         <div className="calendar">
             <label htmlFor="start-date">Выберите начальную дату:
-                <input value={dateFrom} type="date" id="start-date" onChange={(e) => handleDateFrom(e.target.value)}/>
+                <input value={dateFrom} type="date" id="start-date" onChange={(e) => handleDateFrom(e.target.value)} placeholder={dateFrom}/>
             </label>
             <label htmlFor="end-date">Выберите конечную дату:
                 <input value={dateTo} type="date" id="end-date" onChange={(e) => handleDateTo(e.target.value)}/>
