@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/layout.tsx","./src/components/matchlist.tsx","./src/pages/leaguecalendar.tsx","./src/pages/leagueslist.tsx","./src/pages/teamcalendar.tsx","./src/pages/teamslist.tsx","./src/router/index.tsx","./src/services/api.ts","./src/types/index.ts"],"errors":true,"version":"5.8.3"}
