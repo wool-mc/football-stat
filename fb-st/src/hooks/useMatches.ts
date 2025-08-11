@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
-import type { ApiResponse, Match } from "../types";
+import type { Match, Params, DateRange } from "@/types";
 import { useParams } from "react-router-dom";
-import type { AxiosResponse } from "axios";
 import { getMatches } from "@/services/api";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 
 const useMatches =() => {
   const [matches, setMatches] = useState<Match[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [dates, setDates] = useState<{dateFrom?:string; dateTo?:string}>({});
+  const [dates, setDates] = useState<DateRange>({});
 
-  const { id:sourceId } = useParams<{ id: string}>();
-  const { source } = useParams<{source:string}>();
+  const { id: sourceId, source } = useParams<Params>();
 
 
   useEffect(() => {
@@ -21,7 +20,7 @@ const useMatches =() => {
         const response = await getMatches(source, sourceId, dates.dateFrom, dates.dateTo);
         setMatches(response.data.matches || []);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Произошла ошибка');
+        setError(getErrorMessage(err));
       } finally {
         setLoading(false);
       }

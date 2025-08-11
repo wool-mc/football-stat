@@ -1,9 +1,7 @@
-import type { FC } from 'react';
-import { getLeagueMatches, getTeamMatches } from '../services/api';
-import MatchList from '../components/MatchList';
-import useMatches from '../hooks/useMatches';
+import MatchList from '@/components/MatchList/MatchList';
+import useMatches from '@/hooks/useMatches';
 
-const MatchesCalendar: FC = () => {
+const MatchesCalendar = () => {
   const {matches, loading, error, onDateChange} = useMatches();
 
   if (loading) return <div>Загрузка...</div>;

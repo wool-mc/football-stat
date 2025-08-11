@@ -1,10 +1,11 @@
-import type { FC } from 'react';
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { getLeagues } from '../services/api';
-import type { League } from '../types';
+import { getLeagues } from '@/services/api';
+import type { League } from '@/types';
+import { getErrorMessage } from '@/utils/getErrorMessage';
+import styles from "./LeaguesList.module.css"
 
-const LeaguesList: FC = () => {
+const LeaguesList = () => {
   const navigate = useNavigate();
   const [leagues, setLeagues] = useState<League[]>([]);
   const [loading, setLoading] = useState(true);
@@ -20,7 +21,7 @@ const LeaguesList: FC = () => {
         const response = await getLeagues();
         setLeagues(response.data.competitions || []);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Произошла ошибка');
+        setError(getErrorMessage(err));
       } finally {
         setLoading(false);
       }
@@ -38,7 +39,7 @@ const LeaguesList: FC = () => {
   };
 
   const filtredLeagues = leagues.filter(league =>
-            league.name.toLowerCase().includes(search.toLowerCase())        
+    league.name.toLowerCase().includes(search.toLowerCase())        
   );
             
   if (loading) return <div>Загрузка...</div>;
@@ -52,10 +53,10 @@ const LeaguesList: FC = () => {
         onChange={(e) => handleSearch(e.target.value)}
         placeholder="Поиск лиги"
       />
-      <ul className='league-list'>
+      <ul className={styles['league-list']}>
         {filtredLeagues
           .map(league => (
-            <li className='league' key={league.id} onClick={() => handleLeagueClick(league.id)}>
+            <li className={styles['league']} key={league.id} onClick={() => handleLeagueClick(league.id)}>
               <img className="logo" src={league.emblem}></img> {league.name}
             </li>
           ))
