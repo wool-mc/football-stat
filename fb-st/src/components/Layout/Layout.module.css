@@ -1,0 +1,36 @@
+.nav-bar {
+  display: flex;
+  position: fixed;
+  top: 0;
+  height: 70px;
+  background-color: rgb(83, 115, 255);
+  width: 100%;
+}
+
+.nav {
+  width: 35vw;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  font-size: 40px;
+  font-weight: bold;
+  align-items: center;
+}
+
+.nav-links {
+  color: white;
+  height: 100%;
+  width: 100%;
+  text-align: center;
+}
+
+.nav-links:hover {
+  color: black;
+}
+
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 100px;
+}

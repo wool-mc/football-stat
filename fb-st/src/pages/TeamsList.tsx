@@ -1,10 +1,12 @@
-import type { Team } from "../types";
-import { getTeams } from "../services/api";
-import { useEffect, useState, type FC } from "react";
+import type { Team } from "@/types";
+import { getTeams } from "@/services/api";
+import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
+import { getErrorMessage } from "@/utils/getErrorMessage";
+import styles from "./TeamsList.module.css"
 
 
-const TeamsList: FC = () => {
+const TeamsList = () => {
   const navigate = useNavigate();
   const [teams, setTeams] = useState<Team[]>([]);
   const [error, setError] = useState< string | null>(null);
@@ -25,7 +27,7 @@ const TeamsList: FC = () => {
             });
             setTeams(response.data.teams || []);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Произошла ошибка');
+            setError(getErrorMessage(err));
         } finally {
             setLoading(false);
         }
@@ -67,10 +69,10 @@ const TeamsList: FC = () => {
           <input type="number" id="inputPage" onChange={(e) => handlePageChange(+e.target.value)} placeholder={`${pagination + 1}`} />
           <button onClick={() => handlePageChange(pagination+1)}>{">"}</button>
         </div>
-          <ul className="team-list">
+          <ul className={styles["team-list"]}>
             {filtredTeams
                 .map(team => (
-                    <li className="team" key={team.id} onClick={() => handleTeamClick(team.id)}>
+                    <li className={styles["team"]} key={team.id} onClick={() => handleTeamClick(team.id)}>
                       <img className="logo" src={team.crest}></img> {team.name}
                     </li>
                     ))

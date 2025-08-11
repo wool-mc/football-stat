@@ -1,0 +1,16 @@
+.league-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  grid-auto-flow: dense;
+  gap: 30px;
+  font-size: 30px;
+}
+
+.league {
+  color: white;
+  border: 2px solid black;
+  height: 100%;
+  width: 100%;
+  text-align: center;
+  background-color: rgb(83, 115, 255);
+}

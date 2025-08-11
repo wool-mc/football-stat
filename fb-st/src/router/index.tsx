@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
-import Layout from '../components/Layout';
-import LeaguesList from '../pages/LeaguesList';
-import TeamsList from '../pages/TeamsList';
+import Layout from '@/components/Layout/Layout';
+import LeaguesList from '@/pages/LeaguesList';
+import TeamsList from '@/pages/TeamsList';
 import MatchesCalendar from '@/pages/MatchesCalendar';
 
 const router = createBrowserRouter([

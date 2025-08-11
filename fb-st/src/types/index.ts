@@ -2,10 +2,7 @@ export interface League {
   id: number;
   name: string;
   emblem:string;
-  area: {
-    name: string;
-    code: string;
-  };
+  area: Area;
   code: string;
   type: string;
 }
@@ -16,10 +13,12 @@ export interface Team {
   shortName: string;
   tla: string;
   crest: string;
-  area: {
-    name: string;
-    code: string;
-  };
+  area: Area;
+}
+
+export interface Area {
+  name: string;
+  code: string;
 }
 
 export interface Match {
@@ -53,10 +52,13 @@ export interface FilterParams {
   plan?: 'TIER_ONE' | 'TIER_TWO' | 'TIER_THREE' | 'TIER_FOUR';
 }
 
-interface ImportMetaEnv {
-  readonly API_KEY: string
+export interface Params {
+  [key: string]: string | undefined;
+  id?: string;
+  source?: string;
 }
 
-interface ImportMeta {
-  readonly env: ImportMetaEnv
+export interface DateRange {
+  dateFrom?: string;
+  dateTo?: string;
 }

@@ -1,8 +1,7 @@
-import type { FC } from 'react';
 import { RouterProvider } from 'react-router-dom';
 import router from './router';
 
-const App: FC = () => {
+const App = () => {
   return <RouterProvider router={router} />;
 };
 

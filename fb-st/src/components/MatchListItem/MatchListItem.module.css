@@ -1,0 +1,12 @@
+.match-info {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 30px;
+  border: 2px solid whitesmoke;
+  justify-content: space-around;
+  background-color: rgb(83, 115, 255);
+}
+
+.match-date {
+  padding-right: 0px;
+}
